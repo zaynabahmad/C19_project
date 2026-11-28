@@ -51,3 +51,29 @@ def augment_pair(a: np.ndarray, b: np.ndarray, rnd=random):
     if rnd.random() < 0.5:
         a, b = a[::-1], b[::-1]
     return np.ascontiguousarray(a), np.ascontiguousarray(b)
+
+
+def _starts(n: int, tile: int, step: int):
+    if n <= tile:
+        return [0]
+    s = list(range(0, n - tile + 1, step))
+    if s[-1] != n - tile:
+        s.append(n - tile)
+    return s
+
+
+def tiled_apply(img: np.ndarray, fn, tile: int, overlap: int = 32) -> np.ndarray:
+    """Apply fn (float image (h, w, 3) -> same shape) to overlapping tiles and average the overlaps.
+    tile <= 0 (or an image smaller than the tile) means: apply fn to the whole image at once."""
+    h, w = img.shape[:2]
+    if tile <= 0 or (h <= tile and w <= tile):
+        return fn(img)
+    assert 0 <= overlap < tile
+    th, tw = min(tile, h), min(tile, w)
+    out = np.zeros(img.shape, np.float32)
+    cnt = np.zeros((h, w, 1), np.float32)
+    for y in _starts(h, th, tile - overlap):
+        for x in _starts(w, tw, tile - overlap):
+            out[y:y + th, x:x + tw] += fn(img[y:y + th, x:x + tw])
+            cnt[y:y + th, x:x + tw] += 1
+    return out / cnt

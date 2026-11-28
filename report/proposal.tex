@@ -161,6 +161,15 @@ baseline runs on CPU. Time per training run has not been measured yet; our plann
 one Colab session, and we will measure a short run before Milestone~2.
 Subsampling (Section~\ref{sec:data}) keeps the data small enough for this setting.
 
+\textbf{Code repository.} Our code is in a public GitHub repository:
+\url{https://github.com/zaynabahmad/C19_project}. It contains a README with setup instructions,
+pinned dependencies (\texttt{requirements.txt}), the global random seed (\texttt{src/utils.py}),
+a \texttt{data/} folder with dataset notes and the subset record, and folders for configurations,
+notebooks, results, and the report sources. The datasets themselves are not stored in the
+repository (size and license). Instead, experiments run on Google Colab: the repository is cloned
+into the Colab session, and a download script (\texttt{src/fetch\_data.py}) fetches GoPro and DIV2K
+from their official sources before the subsets are selected with the fixed seed.
+
 \subsection{Minimum Viable Deliverable (MVP)}
 Wiener baseline numbers (PSNR/SSIM) on the GoPro subset and the DIV2K sanity check, and one
 small model trained on the GoPro subset and evaluated on the same test images with PSNR,

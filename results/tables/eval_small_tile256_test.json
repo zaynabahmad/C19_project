@@ -1,0 +1,19 @@
+{
+ "tag": "small_tile256",
+ "split": "test",
+ "n": 223,
+ "tile": 256,
+ "overlap": 32,
+ "blur_dir": "blur",
+ "seconds_per_image": 1.4754579099304472,
+ "mean_psnr_blurred": 25.550528099945154,
+ "mean_ssim_blurred": 0.7769421388482833,
+ "mean_psnr_model": 26.45858756094767,
+ "mean_ssim_model": 0.8030615927392591,
+ "checkpoint": "checkpoints/small_best.pth",
+ "model": "small",
+ "parameters": 749713,
+ "trained_epochs": 28,
+ "limit": 0,
+ "peak_gpu_memory_mib": 122
+}
